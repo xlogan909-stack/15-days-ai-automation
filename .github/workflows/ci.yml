@@ -1,0 +1,38 @@
+name: CI
+on:
+    push:
+        branches:
+            - main
+    pull_request:
+        branches:
+            - main
+jobs:
+    find-days:
+        runs-on: ubuntu-latest
+        outputs:
+            days: ${{ steps.list.outputs.days }}
+        steps:
+            - uses: actions/checkout@v7
+            - id: list
+              run: echo "days=$(ls -d day-*/ | tr -d '/' | jq -R . | jq -s -c .)" >> "$GITHUB_OUTPUT"
+
+    check:
+        needs: find-days
+        runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                day: ${{ fromJSON(needs.find-days.outputs.days) }}
+        defaults:
+            run:
+                working-directory: ${{ matrix.day }}
+        steps:
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
+              with:
+                  node-version: 24
+                  cache: npm
+                  cache-dependency-path: ${{ matrix.day }}/package-lock.json
+            - run: npm ci
+            - run: npm run lint
+            - run: npm run typecheck
