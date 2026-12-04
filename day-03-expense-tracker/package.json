@@ -1,0 +1,33 @@
+{
+    "name": "day-03-expense-tracker",
+    "version": "1.0.0",
+    "description": "Day 3 — Chat expense tracker: tools + SQLite",
+    "main": "index.js",
+    "scripts": {
+        "dev": "tsx index.ts",
+        "build": "tsc",
+        "typecheck": "tsc --noEmit",
+        "lint": "eslint .",
+        "lint:fix": "eslint . --fix"
+    },
+    "keywords": [],
+    "type": "commonjs",
+    "dependencies": {
+        "dotenv": "^18.0.10",
+        "groq-sdk": "^1.6.0",
+        "mathjs": "^15.3.0",
+        "pg": "^8.23.1",
+        "zod": "^4.6.7"
+    },
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "@types/node": "^26.6.11",
+        "@types/pg": "^8.23.1",
+        "eslint": "^10.16.0",
+        "globals": "^17.14.0",
+        "ts-node": "^10.9.2",
+        "tsx": "^4.23.15",
+        "typescript": "~6.0",
+        "typescript-eslint": "^8.74.0"
+    }
+}
